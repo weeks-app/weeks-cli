@@ -1,0 +1,6 @@
+base = origin/main
+markdown.exempt = AGENTS.md
+markdown.exempt = CLAUDE.md
+markdown.exempt = .claude/*
+markdown.exempt = skills/*
+comments.directive = ^# v?[0-9]+(\.[0-9]+)*$

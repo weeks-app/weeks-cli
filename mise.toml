@@ -5,4 +5,7 @@
 # golangci-lint v2.9.0 can load a config for. Building with a newer toolchain
 # is fine; targeting one is not.
 [tools]
+"aqua:evilmartians/lefthook" = "2.3.3"
 go = "1.27"
+"aqua:rhysd/actionlint" = "1.7.12"
+"aqua:koalaman/shellcheck" = "0.11.0"

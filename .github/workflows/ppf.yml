@@ -1,0 +1,39 @@
+name: ppf
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+
+permissions: {}
+
+jobs:
+  copies:
+    name: ppf / comments and Markdown
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      BASE: ${{ github.event.pull_request.base.sha }}
+      ACCEPT: "${{ contains(github.event.pull_request.labels.*.name, 'ppf: accepted') && '--accept' || '' }}"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: scripts/ppf comments --base "$BASE" ${ACCEPT:+"$ACCEPT"}
+      - run: scripts/ppf markdown --base "$BASE" ${ACCEPT:+"$ACCEPT"}
+        if: success() || failure()
+
+  actionlint:
+    name: actionlint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: 'go.mod'
+      - run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12

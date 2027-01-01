@@ -1,0 +1,18 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: ppf comments
+      run: scripts/ppf comments
+    - name: ppf markdown
+      run: scripts/ppf markdown
+    - name: gofmt
+      glob: "*.go"
+      run: test -z "$(gofmt -l {staged_files})"
+    - name: actionlint
+      glob: ".github/workflows/*.{yml,yaml}"
+      run: actionlint {staged_files}
+
+pre-push:
+  jobs:
+    - name: make check
+      run: make check

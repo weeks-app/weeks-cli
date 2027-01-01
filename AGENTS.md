@@ -11,7 +11,7 @@ A thin, honest surface over the weeks API, built on the MIT 37signals toolkit
 PKCE, profiles, and the surface-diff tooling. This repo owns the weeks
 vocabulary, the device flow, and the confirmation gate.
 
-The design rule from the epic (`weeks-app-s0mo`): **one action model = one CLI
+The design rule from weeks-app/weeks-app#468: **one action model = one CLI
 verb = one API endpoint = one agent tool = one UI form.** When a command here
 does something the app can also do, it must call the same action, not a
 parallel implementation.
@@ -28,6 +28,8 @@ make check-all  # what CI runs: lint, race detector, e2e, surface snapshot
 make build      # ./bin/weeks
 make test-e2e   # bats, against the built binary
 ```
+
+Run `lefthook install` once per clone: pre-commit runs ppf, gofmt and actionlint, pre-push runs `make check`. Comments, docs and other copies: follow `scripts/ppf rules`; a reviewer accepts a new one with the `ppf: accepted` label.
 
 ## The contract is the product
 
